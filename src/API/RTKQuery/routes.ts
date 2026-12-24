@@ -1,4 +1,4 @@
-const apiPath = "https://yatsenko.site/react-event-server";
+const apiPath = "http://<SERVER_IP>/api-docs/";
 
 export default {
   apiPath,
