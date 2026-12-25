@@ -18,4 +18,12 @@ export default defineConfig({
     react(), // Плагин для поддержки React
     removeUseClientPlugin(), // Плагин для удаления "use client"
   ],
+  server: {
+    proxy: {
+      "/api": {
+        target: "http://<SERVER_IP>",
+        changeOrigin: true,
+      },
+    },
+  },
 });

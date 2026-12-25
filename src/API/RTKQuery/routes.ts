@@ -1,4 +1,4 @@
-const apiPath = "http://<SERVER_IP>/api-docs/";
+const apiPath = "/";
 
 export default {
   apiPath,
