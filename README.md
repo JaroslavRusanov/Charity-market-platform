@@ -12,9 +12,9 @@
 
 ## Деплой
 
-Приложение задеплоено на Vercel. Вы можете посмотреть его по следующей ссылке:
+Приложение можете посмотреть по следующей ссылке:
 
-[React Event Training на Vercel](https://react-event-oct.vercel.app/)
+[Charity-market-platform]([https://react-event-oct.vercel.app/](https://vds-14028-319831.hexcore-dns.cloud/))
 
 ## Установка
 
