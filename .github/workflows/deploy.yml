@@ -41,7 +41,13 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
           tar -C dist -czf - . | ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes "$SSH_USER@$SSH_HOST" \
-            'mkdir -p /home/<SSH_USER>/charity_frontend/dist && tar -xzf - -C /home/<SSH_USER>/charity_frontend/dist'
+            'mkdir -p /opt/charity_frontend/dist && tar -xzf - -C /opt/charity_frontend/dist'
 
       - name: Smoke test
-        run: curl -fsS --retry 10 --retry-delay 3 https://<SERVER_DOMAIN>/ -o /dev/null
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          SITE_ADDRESS=$(ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes "$SSH_USER@$SSH_HOST" \
+            "grep -E '^SITE_ADDRESS=' /opt/charity_back/.env | cut -d= -f2-")
+          curl -fsS --retry 10 --retry-delay 3 "https://$SITE_ADDRESS/" -o /dev/null
