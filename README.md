@@ -12,9 +12,9 @@
 
 ## Деплой
 
-Приложение можете посмотреть по следующей ссылке:
+Приложение можно посмотреть по следующей ссылке:
 
-[Charity-market-platform]([https://react-event-oct.vercel.app/](https://vds-14028-319831.hexcore-dns.cloud/))
+[Charity-market-platform](https://vds-14028-319831.hexcore-dns.cloud/)
 
 ## Установка
 
